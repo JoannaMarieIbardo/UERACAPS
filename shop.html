@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - UERA</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                
+                <span class="brand-name">UERA</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html" class="active">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="orders.html">Orders</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="cart-btn" onclick="openCart()">
+                    <i class="fa-solid fa-cart-shopping"></i> 
+                    <span class="cart-count">0</span>
+                </button>
+                <button class="login-btn" onclick="window.location.href='login.html'">LOGIN</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="shop-container">
+        <aside class="filters">
+            <h3>Filters</h3>
+            
+            <div class="filter-section">
+                <h4>Category</h4>
+                <label><input type="checkbox" value="ball-cap" onchange="applyFilters()"> Ball Cap</label>
+                <label><input type="checkbox" value="close-cap" onchange="applyFilters()"> Close Cap</label>
+                <label><input type="checkbox" value="trucker-cap" onchange="applyFilters()"> Trucker Cap</label>
+                <label><input type="checkbox" value="snapback" onchange="applyFilters()"> Snapback</label>
+                <label><input type="checkbox" value="fitted" onchange="applyFilters()"> Fitted Cap</label>
+            </div>
+
+            <div class="filter-section">
+                <h4>Color</h4>
+                <label><input type="checkbox" value="black" onchange="applyFilters()"> Black</label>
+                <label><input type="checkbox" value="white" onchange="applyFilters()"> White</label>
+                <label><input type="checkbox" value="red" onchange="applyFilters()"> Red</label>
+
+            </div>
+
+            <div class="filter-section">
+            <h4>Price Range</h4>
+            <label><input type="checkbox" value="0-1000" onchange="applyFilters()"> ₱0 - ₱1,000</label>
+            <label><input type="checkbox" value="1000-2000" onchange="applyFilters()"> ₱1,000 - ₱2,000</label>
+            <label><input type="checkbox" value="2000-3000" onchange="applyFilters()"> ₱2,000 - ₱3,000</label>
+            <label><input type="checkbox" value="3000-4000" onchange="applyFilters()"> ₱3,000 - ₱4,000</label>
+            <label><input type="checkbox" value="4000-5000" onchange="applyFilters()"> ₱4,000+</label>
+            </div>
+
+
+            <button class="reset-btn" onclick="resetFilters()">Reset Filters</button>
+        </aside>
+
+        <main class="products-section">
+            <div class="shop-header">
+                <h1>All Products</h1>
+                <div class="sort-options">
+                    <label for="sortSelect">Sort by:</label>
+                    <select id="sortSelect" onchange="sortProducts()">
+                        <option value="default">Default</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                        <option value="name-az">Name: A-Z</option>
+                        <option value="name-za">Name: Z-A</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>UERA</h3>
+                    <p>Premium caps for every lifestyle</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@uera.com</p>
+                    <p>Phone: +1 234 567 8900</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 UERA. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCart()">&times;</span>
+            <h2>Shopping Cart</h2>
+            <div class="cart-select-all">
+                <label><input type="checkbox" id="cartSelectAll" checked> Select All</label>
+            </div>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <h3>Total: ₱<span id="cartTotal">0.00</span></h3>
+                <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="products.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - UERA</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="brand-name">UERA</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="orders.html">Orders</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="cart-btn" onclick="openCart()">
+                    <i class="fa-solid fa-cart-shopping"></i> 
+                    <span class="cart-count">0</span>
+                </button>
+                <button class="login-btn" onclick="window.location.href='login.html'">LOGIN</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h1>ABOUT UERA</h1>
+            <p>Crafting Quality Caps Since Day One</p>
+        </div>
+    </div>
+
+    <section class="about-content">
+        <div class="container">
+            <div class="about-section">
+                <h2>OUR STORY</h2>
+                <p>UERA was founded with a simple vision: to provide premium quality caps that combine style, comfort, and durability. We believe that the right cap is more than just an accessory—it's an expression of your personality and lifestyle.</p>
+                <p>From humble beginnings, we've grown into a trusted brand that serves customers worldwide. Our commitment to excellence and customer satisfaction remains at the heart of everything we do.</p>
+            </div>
+
+            <div class="about-section">
+                <h2>OUR MISSION</h2>
+                <p>At UERA, our mission is to deliver exceptional headwear that meets the diverse needs of our customers. We strive to:</p>
+                <ul class="mission-list">
+                    <li>Provide premium quality products at fair prices</li>
+                    <li>Offer a wide variety of styles to suit every taste</li>
+                    <li>Ensure customer satisfaction with every purchase</li>
+                    <li>Maintain sustainable and ethical practices</li>
+                    <li>Innovate and stay ahead of fashion trends</li>
+                </ul>
+            </div>
+
+            <div class="about-section">
+                <h2>WHY CHOOSE UERA?</h2>
+                <div class="why-choose-grid">
+                    <div class="why-card">
+                        <h3>PREMIUM MATERIALS</h3>
+                        <p>We use only the finest materials to ensure comfort and longevity</p>
+                    </div>
+                    <div class="why-card">
+                        <h3>DIVERSE COLLECTION</h3>
+                        <p>From classic ball caps to trendy trucker caps, we have it all</p>
+                    </div>
+                    <div class="why-card">
+                        <h3>QUALITY GUARANTEE</h3>
+                        <p>Every cap undergoes strict quality control</p>
+                    </div>
+                    <div class="why-card">
+                        <h3>FREE SHIPPING</h3>
+                        <p>Enjoy free shipping on all orders</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-section">
+                <h2>OUR VALUES</h2>
+                <p><strong>Quality:</strong> We never compromise on the quality of our products. Each cap is crafted with attention to detail and undergoes rigorous quality checks.</p>
+                <p><strong>Customer First:</strong> Your satisfaction is our priority. We're always here to help and ensure you have the best shopping experience.</p>
+                <p><strong>Innovation:</strong> We constantly evolve our designs and stay updated with the latest fashion trends to bring you the best collection.</p>
+                <p><strong>Sustainability:</strong> We're committed to sustainable practices and minimizing our environmental impact.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>UERA</h3>
+                    <p>Premium caps for every lifestyle</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@uera.com</p>
+                    <p>Phone: +1 234 567 8900</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 UERA. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCart()">&times;</span>
+            <h2>SHOPPING CART</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <h3>Total: ₱<span id="cartTotal">0.00</span></h3>
+                <button class="checkout-btn" onclick="proceedToCheckout()">PROCEED TO CHECKOUT</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

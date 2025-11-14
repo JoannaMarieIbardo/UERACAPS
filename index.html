@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UERA - Premium Caps Collection</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="brand-name">UERA</span>
+            </div>
+            <ul class="nav-menu" id="mainNavMenu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="orders.html">Orders</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="cart-btn" onclick="openCart()">
+                    <i class="fa-solid fa-cart-shopping"></i> 
+                    <span class="cart-count">0</span>
+                </button>
+                <button class="login-btn" onclick="window.location.href='login.html'">LOGIN</button>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>UERA CAPS</h1>
+            <p>Premium Quality. Timeless Style.</p>
+            <button class="cta-btn" onclick="window.location.href='shop.html'">SHOP COLLECTION</button>
+        </div>
+    </section>
+
+    <section class="featured">
+        <div class="container">
+            <h2>COLLECTIONS</h2>
+            <div class="featured-grid">
+                <div class="featured-card">
+                    <h3>BALL CAPS</h3>
+                    <p>Classic and comfortable</p>
+                    <button class="featured-btn" onclick="window.location.href='shop.html'">SHOP NOW</button>
+                </div>
+                <div class="featured-card">
+                    <h3>CLOSE CAPS</h3>
+                    <p>Stylish and modern</p>
+                    <button class="featured-btn" onclick="window.location.href='shop.html'">SHOP NOW</button>
+                </div>
+                <div class="featured-card">
+                    <h3>TRUCKER CAPS</h3>
+                    <p>Breathable and trendy</p>
+                    <button class="featured-btn" onclick="window.location.href='shop.html'">SHOP NOW</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h3>FREE SHIPPING</h3>
+                    <p>On all orders</p>
+                </div>
+                <div class="feature-item">
+                    <h3>PREMIUM QUALITY</h3>
+                    <p>Best materials</p>
+                </div>
+                <div class="feature-item">
+                    <h3>SECURE PAYMENT</h3>
+                    <p>100% protected</p>
+                </div>
+                <div class="feature-item">
+                    <h3>SATISFACTION</h3>
+                    <p>Guaranteed quality</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>UERA</h3>
+                    <p>Premium caps for every lifestyle</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@uera.com</p>
+                    <p>Phone: +1 234 567 8900</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 UERA. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCart()">&times;</span>
+            <h2>SHOPPING CART</h2>
+            <div id="cartItems"></div>
+            <div class="cart-total">
+                <h3>Total: ₱<span id="cartTotal">0.00</span></h3>
+                <button class="checkout-btn" onclick="proceedToCheckout()">PROCEED TO CHECKOUT</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

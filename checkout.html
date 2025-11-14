@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - UERA</title>
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="brand-name">UERA</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="orders.html">Orders</a></li>
+            </ul>
+            <div class="nav-actions">
+                <span class="user-welcome" id="userWelcome"></span>
+                <button class="login-btn" onclick="logout()">LOGOUT</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="checkout-container">
+        <h1>CHECKOUT</h1>
+        
+        <div class="checkout-grid">
+            <div class="checkout-left">
+                <div class="checkout-section">
+                    <h2>SHIPPING INFORMATION</h2>
+                    <form id="checkoutForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Contact Number *</label>
+                                <input type="tel" id="phone" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Street Address *</label>
+                            <input type="text" id="address" placeholder="House no., Street name" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city">City *</label>
+                                <input type="text" id="city" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="state">State/Province *</label>
+                                <input type="text" id="state" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="zipCode">ZIP/Postal Code *</label>
+                                <input type="text" id="zipCode" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="country">Country *</label>
+                                <input type="text" id="country" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="orderNotes">Order Notes (Optional)</label>
+                            <textarea id="orderNotes" rows="3" placeholder="Special instructions for delivery"></textarea>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="checkout-section">
+                    <h2>PAYMENT METHOD</h2>
+                    <div class="payment-options">
+                        
+                        <div class="payment-group">
+                            <h3>Cash Payment</h3>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="cod" required checked>
+                                <span class="method-name">Cash on Delivery (COD)</span>
+                            </label>
+                        </div>
+
+                        <div class="payment-group">
+                            <h3>E-Wallets</h3>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="gcash" required>
+                                <span class="method-name">GCash</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="paymaya" required>
+                                <span class="method-name">PayMaya / Maya</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="maya" required>
+                                <span class="method-name">Maya (via Dragonpay)</span>
+                            </label>
+                        </div>
+                        
+                        <div class="payment-group">
+                            <h3>Credit/Debit Card</h3>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="visa" required>
+                                <span class="method-name">Visa</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="mastercard" required>
+                                <span class="method-name">Mastercard</span>
+                            </label>
+                            <label class="payment-option">
+                                <input type="radio" name="paymentMethod" value="bpi" required>
+                                <span class="method-name">BPI Bank Transfer/Online Banking</span>
+                            </label>
+                        </div>
+
+
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <h2>APPLY DISCOUNT VOUCHER</h2>
+                    <div class="voucher-options">
+                        <label class="voucher-option">
+                            <input type="radio" name="voucher" value="none" checked onchange="updateOrderSummary()">
+                            <div class="voucher-card">
+                                <span class="voucher-badge">NO VOUCHER</span>
+                                <p>Proceed without discount</p>
+                            </div>
+                        </label>
+
+                        <label class="voucher-option" id="newUserVoucher" style="display: none;">
+                            <input type="radio" name="voucher" value="new25" onchange="updateOrderSummary()">
+                            <div class="voucher-card voucher-special">
+                                <span class="voucher-badge">NEW USER - 25% OFF</span>
+                                <p>Special discount for new registered accounts</p>
+                                <small>Valid for first purchase only</small>
+                            </div>
+                        </label>
+
+                        <label class="voucher-option">
+                            <input type="radio" name="voucher" value="save20" onchange="updateOrderSummary()">
+                            <div class="voucher-card">
+                                <span class="voucher-badge">SAVE20 - 20% OFF</span>
+                                <p>Get 20% off your entire purchase</p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="checkout-right">
+                <div class="order-summary">
+                    <h2>ORDER SUMMARY</h2>
+                    
+                    <div class="order-items" id="orderItems">
+                        </div>
+
+                    <div class="order-calculations">
+                        <div class="calc-row">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">₱0.00</span>
+                        </div>
+                        <div class="calc-row discount-row" id="discountRow" style="display: none;">
+                            <span>Discount (<span id="discountPercent">0</span>%):</span>
+                            <span class="discount-amount">-₱<span id="discountAmount">0.00</span></span>
+                        </div>
+                        <div class="calc-row">
+                            <span>Shipping:</span>
+                            <span class="free-shipping">FREE</span>
+                        </div>
+                        <div class="calc-row">
+                            <span>VAT (12%):</span>
+                            <span id="vat">₱0.00</span>
+                        </div>
+                        <div class="calc-row total-row">
+                            <span><strong>Total:</strong></span>
+                            <span><strong id="total">₱0.00</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="shipping-info">
+                        <div class="info-item">
+                            <strong>FREE SHIPPING</strong>
+                            <p>Delivered in 5-7 business days</p>
+                        </div>
+                        <div class="info-item">
+                            <strong>SECURE PAYMENT</strong>
+                            <p>Your information is protected</p>
+                        </div>
+                    </div>
+
+                    <button class="place-order-btn" onclick="placeOrder()">PLACE ORDER</button>
+                    
+                    <p class="checkout-note">By placing an order, you agree to our Terms & Conditions</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content confirmation-content">
+            <div class="confirmation-icon">✓</div>
+            <h2>ORDER PLACED SUCCESSFULLY!</h2>
+            <div class="reference-number">
+                <p>REFERENCE NUMBER:</p>
+                <h3 id="referenceNumber"></h3>
+            </div>
+            <p class="confirmation-message">Thank you for your purchase! We've sent a confirmation email with your order details.</p>
+            <div class="confirmation-actions">
+                <button class="btn-primary" onclick="window.location.href='shop.html'">CONTINUE SHOPPING</button>
+                <button class="btn-secondary" onclick="window.location.href='index.html'">GO TO HOME</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>UERA</h3>
+                    <p>Premium caps for every lifestyle</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="shop.html">Shop</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: info@uera.com</p>
+                    <p>Phone: +1 234 567 8900</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 UERA. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
